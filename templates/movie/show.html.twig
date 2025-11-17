@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{{ movie ? movie.title : 'Фильм не найден' }}</title>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 20px; }
+            .back-link { margin-bottom: 20px; }
+            .back-link a { color: #007bff; text-decoration: none; }
+            .back-link a:hover { text-decoration: underline; }
+        </style>
+    </head>
+    <body>
+        <div class="back-link">
+            <a href="{{ path('home') }}">&larr; Назад к списку фильмов</a>
+        </div>
+
+        {% if movie %}
+            <h1>{{ movie.title }}</h1>
+            <p><strong>Год:</strong> {{ movie.year }}</p>
+            <p>{{ movie.description }}</p>
+        {% else %}
+            <h1>Фильм не найден</h1>
+            <p>К сожалению, фильм с таким ID не существует.</p>
+        {% endif %}
+    </body>
+</html>
